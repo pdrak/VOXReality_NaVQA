@@ -1,0 +1,23 @@
+#!/bin/bash
+# DRAK
+# IMPORTANT!: There is a discrepancy between DOS and UNIX carriage return (\r). This script must be UNIX encoded. e.g. Notepad++: Edit>EOL Conversion>Unix (LF)
+
+echo "*****************************"
+echo "** YOU ARE INSIDE: exec.sh"
+echo "** USER: " $(whoami)
+echo "** PWD: " $(pwd)
+echo "** LS: " $(ls)
+echo "** GPU AVAILABLE: " $(python3 -c 'import torch; print(torch.cuda.is_available())')
+echo "*****************************"
+
+# EXECUTE WHATEVER YOU WISH
+export EXTERNALIP=$(curl http://ifconfig.me/ip)
+echo "*****************************"
+echo "** THE EXTERNAL IP I FOUND AND USE IS " $EXTERNALIP
+echo "*****************************" 
+
+#uvicorn service_main:app --host 0.0.0.0 --port 5044 --ssl-keyfile ./key.pem --ssl-certfile ./cert.pem
+uvicorn service_main:app --host 0.0.0.0 --port 5044
+
+# PREVENT DOCKER FROM EXITING
+tail -f /dev/null

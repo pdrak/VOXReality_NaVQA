@@ -1,0 +1,6 @@
+__pycache__/
+mlruns/
+.vscode/
+model/
+history/
+*.pem
